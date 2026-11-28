@@ -1,0 +1,1 @@
+{% if t.tipo == 'justificante' %}<span class="badge rounded-pill {% if t.estado == 'aprobado' %}text-bg-success{% elif t.estado == 'rechazado' %}text-bg-danger{% else %}text-bg-warning{% endif %}">{{ t.get_estado_display }}</span>{% else %}—{% endif %}

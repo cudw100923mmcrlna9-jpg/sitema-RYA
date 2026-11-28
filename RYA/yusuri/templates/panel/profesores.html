@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+{% block title %}Profesores · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">profesores</h1>
+<div class="table-responsive"><table class="table tabla-gris align-middle">
+    <thead><tr><th>nombre</th><th>correo</th><th>teléfono</th><th>estado</th><th></th></tr></thead>
+    <tbody>
+    {% for p in lista %}
+        <tr>
+            <td>{{ p.usuario.nombre }}</td><td>{{ p.usuario.email }}</td><td>{{ p.telefono|default:"—" }}</td>
+            <td>{% if p.autorizado %}<span class="badge text-bg-success rounded-pill">autorizado</span>{% else %}<span class="badge text-bg-warning rounded-pill">pendiente</span>{% endif %}</td>
+            <td><form method="post" action="{% url 'profesor_autorizar' p.pk %}">{% csrf_token %}
+                <button class="btn btn-sm {% if p.autorizado %}btn-outline-dark{% else %}btn-dark{% endif %} rounded-pill">{% if p.autorizado %}quitar acceso{% else %}autorizar{% endif %}</button></form></td>
+        </tr>
+    {% empty %}<tr><td colspan="5">Aún no hay docentes registrados.</td></tr>{% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

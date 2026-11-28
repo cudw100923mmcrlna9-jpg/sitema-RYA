@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block title %}Alumnos · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">alumnos</h1>
+<form class="row g-2 mb-3" method="get">
+    <div class="col"><input type="search" name="q" value="{{ q }}" class="form-control input-pill py-2" placeholder="buscar por nombre, matrícula, grupo o curp"></div>
+    <div class="col-auto"><button class="btn btn-rol">buscar</button></div>
+</form>
+<div class="table-responsive">
+<table class="table tabla-gris align-middle">
+    <thead><tr><th>nombre</th><th>no. de control</th><th>grupo</th><th>semestre</th><th>turno</th><th></th></tr></thead>
+    <tbody>
+    {% for e in lista %}
+        <tr>
+            <td>{{ e.usuario.nombre }}</td><td>{{ e.numero_control }}</td><td>{{ e.grupo }}</td><td>{{ e.semestre }}</td><td>{{ e.turno }}</td>
+            <td class="text-nowrap"><a class="btn btn-sm btn-dark rounded-pill" href="{% url 'alumno_detalle' e.pk %}">ver</a>
+                <a class="btn btn-sm btn-outline-dark rounded-pill" href="{% url 'calificar_alumno' e.pk %}">calificar</a>
+                <a class="btn btn-sm btn-outline-dark rounded-pill" href="{% url 'crear_reporte' %}?alumno={{ e.pk }}">reporte</a>
+                <a class="btn btn-sm btn-outline-dark rounded-pill" href="{% url 'crear_retardo' %}?alumno={{ e.pk }}">retardo</a></td>
+        </tr>
+    {% empty %}<tr><td colspan="6">No se encontraron alumnos.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

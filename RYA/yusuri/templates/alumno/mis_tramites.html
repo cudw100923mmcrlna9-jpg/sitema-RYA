@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block title %}Mis trámites · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">mis trámites</h1>
+<div class="table-responsive">
+<table class="table tabla-gris align-middle">
+    <thead><tr><th>fecha</th><th>tipo</th><th>motivo</th><th>estado</th><th></th></tr></thead>
+    <tbody>
+    {% for t in tramites %}
+        <tr>
+            <td>{{ t.fecha|date:"d/m/Y" }}</td>
+            <td>{{ t.get_tipo_display }}</td>
+            <td>{{ t.motivo|truncatechars:70 }}</td>
+            <td>{% include 'partials/estado.html' %}</td>
+            <td><a class="btn btn-sm btn-dark rounded-pill" href="{% url 'tramite_detalle' t.pk %}">ver / imprimir</a></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">Todavía no has generado reportes, retardos ni justificantes.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

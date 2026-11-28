@@ -1,68 +1,199 @@
+/* Estilos CECyTEM — se apoyan en Bootstrap 5 y solo agregan la identidad visual del diseño. */
+:root {
+    --c-texto: #2e2150;
+    --c-fondo-ini: #b9a9e3;
+    --c-fondo-fin: #f1ebfb;
+    --c-barra: #c9bcec;
+    --c-lateral: #d6cbf1;
+    --c-campo: #d9cff2;
+    --c-tarjeta: #ede8f7;
+    --c-boton: #a893dc;
+    --c-boton-hover: #957fd0;
+    --c-menu: #4a3a7c;
+    --c-verde: #dcd2f5;
+    --c-celeste: #d3dcf5;
+    --c-acento: #7a63b8;
+}
+
+html { min-height: 100%; }
+
 body {
-    background: linear-gradient(180deg, #167978 0%, #24a89e 60%, #48e5d8 100%);
+    background: linear-gradient(180deg, var(--c-fondo-ini) 0%, #d3c8ef 55%, var(--c-fondo-fin) 100%) fixed;
+    color: var(--c-texto);
     min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* ---------- títulos sobre el degradado ---------- */
+.titulo-pagina {
+    font-weight: 800;
+    color: var(--c-texto);
+    text-align: center;
+    text-transform: lowercase;
+}
+.titulo-login { color: var(--c-acento); font-size: clamp(2.2rem, 6vw, 4.5rem); }
+
+/* ---------- campos y botones ---------- */
 .input-pill {
-    background-color: #17949e !important;
+    background-color: var(--c-campo) !important;
     border: none !important;
-    border-radius: 25px !important;
-    color: #ffffff !important;
-    padding: 14px 24px !important;
+    border-radius: 18px !important;
+    color: var(--c-texto) !important;
+    padding: 1.1rem 1.5rem !important;
 }
-
-.input-pill::placeholder {
-    color: #e0f7fa !important;
-}
+.input-pill::placeholder { color: #6b5b99 !important; opacity: 1; }
+.input-pill:focus { box-shadow: 0 0 0 .25rem rgba(122, 99, 184, .3) !important; }
+select.input-pill option { color: #000; }
+.campo-error { color: #9b2c4f; font-size: .85rem; margin: .25rem 0 0 1rem; }
 
 .btn-rol {
-    background-color: #12b8df;
-    color: white;
+    background-color: var(--c-boton);
+    color: var(--c-texto);
     border-radius: 18px;
-    padding: 15px 25px;
+    padding: 1rem 1.5rem;
     border: none;
     font-weight: 500;
-    transition: 0.2s;
+    transition: .2s;
 }
+.btn-rol:hover, .btn-rol:focus { background-color: var(--c-boton-hover); color: var(--c-texto); }
 
-.btn-rol:hover {
-    background-color: #0e9ec0;
-    color: white;
+/* ---------- estructura: barra superior + menú lateral ---------- */
+.barra-superior {
+    background-color: var(--c-barra);
+    border-radius: 22px;
+    color: var(--c-texto);
+    padding: .6rem 1.25rem;
+    margin: 1rem 1rem 0;
 }
+.barra-superior .marca { font-size: 1.6rem; display: flex; align-items: center; gap: .75rem; }
+.barra-superior .marca i { color: var(--c-acento); font-size: 2.2rem; }
 
 .sidebar-cecytem {
-    background-color: #0b5d69;
-    min-height: 100vh;
-    color: #3be8b0;
+    background-color: var(--c-lateral);
+    border-radius: 22px;
+    padding: 1rem .5rem;
+}
+.sidebar-cecytem .nav-link {
+    color: var(--c-menu);
+    border-radius: 12px;
+    padding: .65rem 1rem;
+}
+.sidebar-cecytem .nav-link:hover,
+.sidebar-cecytem .nav-link.active { background-color: rgba(255, 255, 255, .65); color: var(--c-texto); }
+.sidebar-cecytem .nav-link.salir { color: var(--c-menu); }
+
+@media (min-width: 992px) {
+    .sidebar-cecytem { position: sticky; top: 1rem; min-height: calc(100vh - 7rem); display: flex; flex-direction: column; justify-content: space-between; }
 }
 
-.sidebar-cecytem a {
-    color: #3be8b0;
-    text-decoration: none;
-    display: block;
-    padding: 10px 15px;
-    border-radius: 10px;
-}
-
-.sidebar-cecytem a:hover, .sidebar-cecytem a.active {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-}
-
+/* ---------- tarjetas ---------- */
 .card-dashboard {
-    background-color: #cbd5d6;
-    border-radius: 20px;
+    background-color: var(--c-tarjeta);
     border: none;
-    padding: 20px;
-}
-
-.header-pill {
-    background-color: #21a6b0;
     border-radius: 20px;
-    color: #000;
-    padding: 12px 20px;
+    padding: 1.25rem;
+    color: var(--c-texto);
 }
+.card-dashboard.redonda { border-radius: 36px; padding: 1.5rem; }
+.header-pill {
+    background-color: var(--c-campo);
+    border-radius: 20px;
+    color: var(--c-texto);
+    padding: .75rem 1.25rem;
+}
+.pill-gris {
+    background-color: var(--c-tarjeta);
+    border-radius: 999px;
+    padding: .8rem 1.5rem;
+    color: var(--c-texto);
+    height: 100%;
+}
+.pill-gris strong { font-weight: 600; }
 
-.accion-verde { background-color: #9bf6d5; border-radius: 15px; color: #000; }
-.accion-azul { background-color: #9ce8f5; border-radius: 15px; color: #000; }
+.estadistica { display: flex; align-items: center; gap: .75rem; }
+.estadistica i { font-size: 2.2rem; }
+.estadistica .numero { font-size: 2.4rem; line-height: 1; }
+
+.accion-verde, .accion-azul {
+    border-radius: 15px;
+    color: var(--c-texto);
+    border: none;
+    text-align: left;
+    padding: 1rem;
+    font-size: 1.05rem;
+    display: block;
+    text-decoration: none;
+}
+.accion-verde { background-color: var(--c-verde); }
+.accion-azul { background-color: var(--c-celeste); }
+.accion-verde:hover, .accion-azul:hover { filter: brightness(.94); color: var(--c-texto); }
+
+.fila-lista {
+    background-color: var(--c-tarjeta);
+    border-radius: 999px;
+    padding: .8rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--c-texto);
+}
+.fila-lista.sin-leer { font-weight: 700; }
+
+/* ---------- gráficas hechas con CSS ---------- */
+.donut {
+    width: 150px; height: 150px; border-radius: 50%;
+    display: grid; place-items: center; flex: none;
+}
+.donut > span {
+    width: 100px; height: 100px; border-radius: 50%; background: var(--c-tarjeta);
+    display: grid; place-items: center; font-size: 1.6rem; font-weight: 600;
+}
+.barras { display: flex; align-items: flex-end; gap: .75rem; height: 160px; border-left: 2px solid #7a63b8; border-bottom: 2px solid #7a63b8; padding: 0 .5rem; }
+.barras .barra { flex: 1; text-align: center; font-size: .8rem; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.barras .barra div { background: #7a63b8; border-radius: 4px 4px 0 0; }
+
+/* ---------- tablas ---------- */
+.tabla-cecytem { --bs-table-bg: rgba(255, 255, 255, .12); --bs-table-color: #2e2150; border: 2px solid #8d7cc0; }
+.tabla-cecytem th, .tabla-cecytem td { border: 2px solid #8d7cc0; vertical-align: middle; text-align: center; }
+.tabla-gris { --bs-table-bg: var(--c-tarjeta); --bs-table-color: #2e2150; border: 2px solid #8d7cc0; }
+.tabla-gris th, .tabla-gris td { border: 2px solid #8d7cc0; vertical-align: middle; }
+
+.btn-semestre { background-color: #dcd2f5; border-radius: 14px; color: var(--c-texto); padding: .6rem 2.5rem; border: none; }
+.btn-semestre:hover { background-color: #cbbdf0; color: var(--c-texto); }
+.btn-semestre.active { background-color: #fff; color: var(--c-texto); box-shadow: 0 0 0 3px #7a63b8 inset; }
+
+/* ---------- formularios tipo hoja (reporte / retardo / justificante) ---------- */
+.hoja { background-color: #e4dbf6; border-radius: 24px; padding: 1.5rem; color: var(--c-texto); }
+.hoja .encabezado { background-color: var(--c-tarjeta); border-radius: 999px; padding: .6rem 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.hoja .form-control, .hoja .form-select { background-color: #f6f2fc; border: none; border-radius: 12px; }
+.hoja label { font-weight: 700; font-size: 1.1rem; }
+.hoja .dato { background-color: #f6f2fc; border-radius: 12px; padding: .5rem 1rem; min-height: 2.4rem; }
+
+.calendario img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+
+/* ---------- colores de estado y botones Bootstrap en tono pastel ---------- */
+.text-success { color: #5f9e86 !important; }
+.text-danger  { color: #c9707f !important; }
+.text-warning { color: #c9a25c !important; }
+.text-primary { color: var(--c-acento) !important; }
+.text-info    { color: #7f9fd0 !important; }
+.bg-success, .progress-bar.bg-success { background-color: #8ccbb0 !important; }
+.bg-danger,  .progress-bar.bg-danger  { background-color: #e8a5b1 !important; }
+.bg-warning, .progress-bar.bg-warning { background-color: #efd08f !important; }
+.text-bg-success { background-color: #bfe6d6 !important; color: #234d3d !important; }
+.text-bg-danger  { background-color: #f3c4cc !important; color: #6b2433 !important; }
+.text-bg-warning { background-color: #f4e2b5 !important; color: #5e4a14 !important; }
+.btn-success { --bs-btn-bg: #8ccbb0; --bs-btn-border-color: #8ccbb0; --bs-btn-color: #17382c; --bs-btn-hover-bg: #79bb9e; --bs-btn-hover-border-color: #79bb9e; --bs-btn-hover-color: #17382c; }
+.btn-danger  { --bs-btn-bg: #e8a5b1; --bs-btn-border-color: #e8a5b1; --bs-btn-color: #4d1623; --bs-btn-hover-bg: #dd8f9d; --bs-btn-hover-border-color: #dd8f9d; --bs-btn-hover-color: #4d1623; }
+.btn-dark    { --bs-btn-bg: #7a63b8; --bs-btn-border-color: #7a63b8; --bs-btn-hover-bg: #6a54a8; --bs-btn-hover-border-color: #6a54a8; --bs-btn-active-bg: #5d4a98; }
+.btn-outline-dark { --bs-btn-color: #5d4a98; --bs-btn-border-color: #7a63b8; --bs-btn-hover-bg: #7a63b8; --bs-btn-hover-border-color: #7a63b8; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #6a54a8; }
+.link-dark { color: #5d4a98 !important; }
+.alert-info { --bs-alert-bg: #e4dbf6; --bs-alert-border-color: #c9bcec; --bs-alert-color: #3b2a63; }
+
+/* ---------- impresión (reportes, retardos y justificantes) ---------- */
+@media print {
+    body { background: #fff !important; }
+    .no-imprimir, .barra-superior, .sidebar-cecytem, .alert { display: none !important; }
+    .hoja { background: #fff; border: 1px solid #000; }
+    main { width: 100% !important; flex: none !important; }
+}

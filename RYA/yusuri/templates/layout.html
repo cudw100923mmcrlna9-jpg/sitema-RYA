@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% comment %}
+Estructura de las pantallas internas: barra superior, menú lateral (según el rol) y contenido.
+{% endcomment %}
+{% block body %}
+{% with url=request.resolver_match.url_name %}
+<header class="barra-superior d-flex align-items-center gap-3 no-imprimir">
+    <button class="btn btn-sm btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="Abrir menú">
+        <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="marca"><i class="bi bi-mortarboard-fill"></i> sistema de registro cecytem</div>
+    {% block buscador %}{% endblock %}
+</header>
+
+<div class="container-fluid px-3 mt-3">
+    <div class="row g-3">
+        <nav class="col-lg-2 no-imprimir">
+            <div class="offcanvas-lg offcanvas-start sidebar-cecytem" tabindex="-1" id="menu">
+                <div class="offcanvas-header d-lg-none">
+                    <h5 class="offcanvas-title text-white">menú</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menu"></button>
+                </div>
+                <div class="offcanvas-body d-flex flex-column justify-content-between p-0 p-lg-0">
+                    {% if request.user.es_personal %}
+                        {% include 'partials/menu_panel.html' %}
+                    {% else %}
+                        {% include 'partials/menu_alumno.html' %}
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-lg-10">
+            {% include 'partials/mensajes.html' %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

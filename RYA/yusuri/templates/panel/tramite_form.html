@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+{% block title %}{{ titulo|capfirst }} · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">{{ titulo }}</h1>
+<div class="hoja">
+    <div class="encabezado mb-4">
+        <span>colegio de estudios científicos y tecnológicos del estado de méxico</span>
+        <span>día: {{ hoy|date:"d/m/Y" }}</span>
+    </div>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% include 'partials/campos.html' %}
+        <button type="submit" class="btn btn-dark rounded-pill px-4">{{ titulo }}</button>
+        <a href="{% url 'alumnos' %}" class="btn btn-outline-dark rounded-pill px-4">cancelar</a>
+    </form>
+</div>
+{% endblock %}

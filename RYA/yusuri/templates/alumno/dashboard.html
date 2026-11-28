@@ -1,43 +1,74 @@
-{% extends 'base.html' %}
+{% extends 'layout.html' %}
+{% block title %}Inicio · CECyTEM{% endblock %}
 {% block content %}
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-2 sidebar-cecytem d-flex flex-column justify-content-between py-4">
-            <div>
-                <h6 class="text-white px-3 mb-4">Sistema CECyTEM</h6>
-                <a href="{% url 'dashboard_alumno' %}" class="active">inicio</a>
-                <a href="{% url 'generar_reporte' %}">generar reporte</a>
-                <a href="{% url 'perfil_alumno' %}">configuracion</a>
-            </div>
-            <div>
-                <a href="{% url 'logout' %}" class="text-warning">cerrar sesion</a>
-            </div>
+{% include 'partials/cabecera_perfil.html' %}
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard h-100">
+            <div class="estadistica"><i class="bi bi-check-circle-fill text-success"></i>
+                <div><div class="fs-5">Asistencias</div><div class="fs-5">{{ resumen.asistencias }} de {{ resumen.total }} clases</div></div></div>
+            <div class="progress mt-3" style="height: 14px;"><div class="progress-bar bg-success" style="width: {{ barra_asist }}%"></div></div>
         </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard h-100">
+            <div class="estadistica"><i class="bi bi-x-circle-fill text-danger"></i>
+                <div><div class="fs-5">faltas</div><div class="fs-5">{{ resumen.faltas }} de {{ resumen.total }} clases</div></div></div>
+            <div class="progress mt-3" style="height: 14px;"><div class="progress-bar bg-danger" style="width: {{ barra_falta }}%"></div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard h-100">
+            <div class="estadistica"><i class="bi bi-clock-fill text-warning"></i>
+                <div><div class="fs-5">retardos</div><div class="fs-5">{{ resumen.retardos }} de {{ resumen.total }} clases</div></div></div>
+            <div class="progress mt-3" style="height: 14px;"><div class="progress-bar bg-warning" style="width: {{ barra_retardo }}%"></div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard h-100">
+            <div class="estadistica"><i class="bi bi-percent text-primary"></i>
+                <div><div class="fs-5">porcentaje de asistencias</div></div></div>
+            <div class="mt-2"><span class="fs-4 fw-semibold">{{ resumen.porcentaje }}%</span> de este semestre</div>
+        </div>
+    </div>
+</div>
 
-        <div class="col-md-10 p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="header-pill d-flex align-items-center gap-3">
-                    <i class="bi bi-person-circle fs-1"></i>
-                    <div>
-                        <strong>{{ request.user.nombre_completo|default:"Ana Martinez Lopez" }}</strong><br>
-                        <small>no c: {{ perfil.numero_control|default:"1234567890" }} | grupo: {{ perfil.grupo|default:"310" }} | semestre {{ perfil.semestre|default:"3" }}</small>
-                    </div>
-                </div>
-                <div class="header-pill">
-                    <strong>mar, 24 de nov del 26</strong>
-                </div>
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card-dashboard redonda h-100">
+            <h5><i class="bi bi-calendar3 text-primary me-2"></i>próximas clases</h5>
+            {% for c in clases %}
+            <div class="d-flex justify-content-between mt-2"><span>{{ c.hora_inicio|time:"H:i" }}</span><span>{{ c.materia.nombre }}</span><span>{{ etiqueta_dia }}</span></div>
+            {% empty %}
+            <p class="text-muted mt-3">No hay clases registradas en tu horario.</p>
+            {% endfor %}
+            <a class="d-block mt-4 link-dark" href="{% url 'horario' %}">ver horario completo &gt;</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-dashboard redonda h-100">
+            <h5><i class="bi bi-clock-history text-primary me-2"></i>últimas asistencias</h5>
+            {% for a in ultimas %}
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <div>{{ a.fecha|date:"j F Y" }}<br><small>{{ a.materia.nombre|default:"—" }}</small></div>
+                {% if a.estado == 'asistencia' %}<i class="bi bi-check-circle-fill text-success fs-3"></i>
+                {% elif a.estado == 'falta' %}<i class="bi bi-x-circle-fill text-danger fs-3"></i>
+                {% else %}<i class="bi bi-clock-fill text-warning fs-3"></i>{% endif %}
             </div>
-
-            <div class="row g-3 mb-4">
-                <div class="col-md-3">
-                    <div class="card-dashboard">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-check-circle-fill text-success fs-3"></i>
-                            <div><div>Asistencias</div><strong>18 de 22 clases</strong></div>
-                        </div>
-                        <div class="progress mt-2" style="height: 10px;"><div class="progress-bar bg-success" style="width: 82%;"></div></div>
-                    </div>
-                </div>
+            {% empty %}
+            <p class="text-muted mt-3">Aún no hay asistencias registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-dashboard redonda h-100">
+            <h5 class="text-center"><i class="bi bi-stars text-primary me-2"></i>acciones rápidas</h5>
+            <div class="row g-2 mt-1">
+                <div class="col-6"><a class="accion-verde h-100" href="{% url 'calendario' %}">ver calendario escolar</a></div>
+                <div class="col-6"><a class="accion-azul h-100" href="{% url 'calificaciones' %}">ver calificaciones</a></div>
+                <div class="col-6"><a class="accion-verde h-100" href="{% url 'horario' %}">consultar horario</a></div>
+                <div class="col-6"><a class="accion-azul h-100" href="{% url 'notificaciones' %}">ver notificaciones</a></div>
             </div>
         </div>
     </div>

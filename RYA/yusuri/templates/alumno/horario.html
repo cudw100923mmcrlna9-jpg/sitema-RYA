@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block title %}Horario · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">horario del grupo {{ perfil.grupo }}</h1>
+<div class="row g-3">
+    {% for dia, clases in por_dia %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card-dashboard redonda h-100">
+            <h5>{{ dia }}</h5>
+            {% for c in clases %}
+            <div class="d-flex justify-content-between border-top py-2">
+                <span>{{ c.hora_inicio|time:"H:i" }} - {{ c.hora_fin|time:"H:i" }}</span>
+                <span class="text-end">{{ c.materia.nombre }}{% if c.docente %}<br><small class="text-muted">{{ c.docente.usuario.nombre }}</small>{% endif %}</span>
+            </div>
+            {% empty %}<p class="text-muted mb-0">Sin clases registradas.</p>{% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

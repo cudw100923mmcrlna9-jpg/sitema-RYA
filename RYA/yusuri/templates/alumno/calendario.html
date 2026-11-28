@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}Calendario escolar · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">calendario escolar</h1>
+<div class="row g-3 calendario">
+    <div class="col-lg-6"><img src="{% static 'img/calendario.jpg' %}" alt="Calendario escolar 2025-2026"></div>
+    <div class="col-lg-6"><img src="{% static 'img/calendario_simbologia.jpg' %}" alt="Simbología del calendario escolar"></div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block title %}Configuración · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">configuración</h1>
+<div class="row g-3">
+    <div class="col-12"><div class="pill-gris"><strong>nombre:</strong> {{ request.user.nombre }}</div></div>
+    <div class="col-md-6"><div class="pill-gris"><strong>correo:</strong> {{ request.user.email }}</div></div>
+    <div class="col-md-6"><div class="pill-gris"><strong>rol:</strong> {{ request.user.get_rol_display }}</div></div>
+</div>
+{% if request.user.is_superuser %}
+<div class="mt-4"><a class="btn btn-rol" href="{% url 'admin:index' %}">administración avanzada de Django</a></div>
+{% endif %}
+{% endblock %}

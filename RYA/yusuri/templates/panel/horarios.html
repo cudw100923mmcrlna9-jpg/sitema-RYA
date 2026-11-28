@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+{% block title %}Horarios · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">horarios</h1>
+<div class="row g-3">
+    <div class="col-lg-4"><div class="hoja">
+        <form method="post" novalidate>{% csrf_token %}{% include 'partials/campos.html' %}<button class="btn btn-dark rounded-pill px-4">agregar clase</button></form>
+    </div></div>
+    <div class="col-lg-8"><div class="table-responsive"><table class="table tabla-gris">
+        <thead><tr><th>grupo</th><th>día</th><th>hora</th><th>materia</th><th>docente</th></tr></thead>
+        <tbody>{% for h in lista %}<tr><td>{{ h.grupo }}</td><td>{{ h.get_dia_display }}</td><td>{{ h.hora_inicio|time:"H:i" }}-{{ h.hora_fin|time:"H:i" }}</td><td>{{ h.materia.nombre }}</td><td>{{ h.docente.usuario.nombre|default:"—" }}</td></tr>
+        {% empty %}<tr><td colspan="5">Aún no hay clases en el horario.</td></tr>{% endfor %}</tbody>
+    </table></div></div>
+</div>
+{% endblock %}

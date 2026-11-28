@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}
+{% block title %}Notificaciones · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">enviar notificación</h1>
+<div class="hoja">
+    <form method="post" novalidate>{% csrf_token %}{% include 'partials/campos.html' %}
+        <button class="btn btn-dark rounded-pill px-4">enviar aviso</button></form>
+</div>
+{% endblock %}

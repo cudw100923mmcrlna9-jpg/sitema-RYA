@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block title %}Buzón de notificaciones · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">buzón de notificaciones</h1>
+<div class="d-grid gap-3">
+    {% for n in lista %}
+    <div class="fila-lista"><span>{{ n.mensaje }}</span><span class="text-nowrap">hace {{ n.fecha|timesince }}</span></div>
+    {% empty %}
+    <div class="fila-lista"><span>No tienes notificaciones.</span></div>
+    {% endfor %}
+</div>
+{% endblock %}

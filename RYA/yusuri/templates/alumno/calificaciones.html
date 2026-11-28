@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block title %}Calificaciones · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">calificaciones</h1>
+
+<div class="d-flex flex-wrap gap-3 justify-content-center mb-4">
+    {% for s in semestres %}
+    <a class="btn btn-semestre {% if s == semestre %}active{% endif %}" href="?semestre={{ s }}">semestre {{ s }}</a>
+    {% endfor %}
+</div>
+
+<div class="table-responsive">
+    <table class="table tabla-cecytem">
+        <thead><tr><th>materia</th><th>parcial 1</th><th>parcial 2</th><th>parcial 3</th><th>total</th></tr></thead>
+        <tbody>
+        {% for f in filas %}
+            <tr>
+                <td>{{ f.materia.nombre }}</td>
+                <td>{{ f.parcial1|default_if_none:"—" }}</td>
+                <td>{{ f.parcial2|default_if_none:"—" }}</td>
+                <td>{{ f.parcial3|default_if_none:"—" }}</td>
+                <td class="fw-bold">{{ f.total|default_if_none:"—" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Todavía no hay calificaciones registradas en el semestre {{ semestre }}.</td></tr>
+        {% endfor %}
+        </tbody>
+        {% if promedio is not None %}
+        <tfoot><tr><th colspan="4" class="text-end">promedio del semestre</th><th>{{ promedio }}</th></tr></tfoot>
+        {% endif %}
+    </table>
+</div>
+{% endblock %}

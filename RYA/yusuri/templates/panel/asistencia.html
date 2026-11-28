@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block title %}Registrar asistencia · CECyTEM{% endblock %}
+{% block content %}
+<h1 class="titulo-pagina mb-4">registrar asistencia</h1>
+<div class="hoja mb-4">
+    <form method="get" class="row g-3 align-items-end" novalidate>
+        <div class="col-md-3"><label>grupo</label>{{ form.grupo }}{% for e in form.grupo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+        <div class="col-md-4"><label>materia</label>{{ form.materia }}</div>
+        <div class="col-md-3"><label>fecha</label>{{ form.fecha }}{% for e in form.fecha.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+        <div class="col-md-2"><button class="btn btn-dark rounded-pill w-100">cargar lista</button></div>
+    </form>
+</div>
+
+{% if filas %}
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="grupo" value="{{ grupo }}">
+    <input type="hidden" name="materia" value="{{ materia_id }}">
+    <input type="hidden" name="fecha" value="{{ fecha_iso }}">
+    <div class="table-responsive">
+    <table class="table tabla-gris align-middle">
+        <thead><tr><th>alumno</th><th>no. de control</th>{% for v, n in estados %}<th class="text-center">{{ n }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for f in filas %}
+            <tr>
+                <td>{{ f.e.usuario.nombre }}</td><td>{{ f.e.numero_control }}</td>
+                {% for v, n in estados %}
+                <td class="text-center"><input class="form-check-input" type="radio" name="est_{{ f.e.pk }}" value="{{ v }}" aria-label="{{ n }}"{% if f.estado == v %} checked{% endif %}></td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <button class="btn btn-dark rounded-pill px-4">guardar asistencia</button>
+</form>
+{% elif consultado %}
+<div class="alert alert-warning">No hay alumnos registrados en el grupo {{ grupo }}.</div>
+{% endif %}
+{% endblock %}

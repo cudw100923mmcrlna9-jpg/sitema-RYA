@@ -1,0 +1,8 @@
+este es un sistema de reportes de la escuela cecytem basado en django y bootstrap
+en este archivo esplicare lo que hace cada parte del proyecto
+
+sitema-RYA #la carpeta del repositorio
+RYA #el projecto django
+yusury #la app del projecto
+static #incluye los estilos de css y java scrip y la imagen del calendario escolar
+templates y sus subcarpetas #estas albergan todos los archivos html 
