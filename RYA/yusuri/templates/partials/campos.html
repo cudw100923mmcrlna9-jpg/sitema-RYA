@@ -1,4 +1,4 @@
-{# Dibuja todos los campos de un formulario con su etiqueta y errores (Bootstrap) #}
+
 {% for field in form %}
 <div class="mb-3">
     {% if not pill %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{% endif %}

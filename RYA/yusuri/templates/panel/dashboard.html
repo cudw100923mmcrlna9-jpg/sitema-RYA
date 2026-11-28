@@ -47,26 +47,6 @@
         </div>
     </div>
     <div class="col-lg-4">
-        <div class="card-dashboard redonda h-100">
-            <h5><i class="bi bi-clock-history text-primary me-2"></i>asistencias por grupo</h5>
-            {% if grupos %}
-            <div class="barras mt-3">
-                {% for g in grupos %}<div class="barra"><div style="height: {{ g.pct }}%" title="{{ g.pct }}%"></div><span class="fw-semibold">{{ g.grupo }}</span></div>{% endfor %}
-            </div>
-            {% else %}<p class="text-muted mt-3">Aún no hay asistencias registradas.</p>{% endif %}
-            <a class="d-block mt-3 link-dark" href="{% url 'alumnos' %}">ver todos los grupos</a>
-        </div>
-    </div>
-    <div class="col-lg-4">
-        <div class="card-dashboard redonda h-100">
-            <h5 class="text-center"><i class="bi bi-stars text-primary me-2"></i>acciones rápidas</h5>
-            <div class="row g-2 mt-1">
-                <div class="col-6"><a class="accion-verde h-100" href="{% url 'asistencia' %}">registrar asistencias</a></div>
-                <div class="col-6"><a class="accion-azul h-100" href="{% url 'reportes' %}">ver reportes</a></div>
-                <div class="col-6"><a class="accion-verde h-100" href="{% url 'alumnos' %}">buscar alumno</a></div>
-                <div class="col-6"><a class="accion-azul h-100" href="{% url 'justificantes' %}">revisar justificantes</a></div>
-            </div>
-        </div>
     </div>
 </div>
 {% endblock %}
