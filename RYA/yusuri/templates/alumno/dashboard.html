@@ -20,13 +20,6 @@
     </div>
     <div class="col-sm-6 col-xl-3">
         <div class="card-dashboard h-100">
-            <div class="estadistica"><i class="bi bi-clock-fill text-warning"></i>
-                <div><div class="fs-5">retardos</div><div class="fs-5">{{ resumen.retardos }} de {{ resumen.total }} clases</div></div></div>
-            <div class="progress mt-3" style="height: 14px;"><div class="progress-bar bg-warning" style="width: {{ barra_retardo }}%"></div></div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="card-dashboard h-100">
             <div class="estadistica"><i class="bi bi-percent text-primary"></i>
                 <div><div class="fs-5">porcentaje de asistencias</div></div></div>
             <div class="mt-2"><span class="fs-4 fw-semibold">{{ resumen.porcentaje }}%</span> de este semestre</div>
@@ -34,43 +27,4 @@
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-4">
-        <div class="card-dashboard redonda h-100">
-            <h5><i class="bi bi-calendar3 text-primary me-2"></i>próximas clases</h5>
-            {% for c in clases %}
-            <div class="d-flex justify-content-between mt-2"><span>{{ c.hora_inicio|time:"H:i" }}</span><span>{{ c.materia.nombre }}</span><span>{{ etiqueta_dia }}</span></div>
-            {% empty %}
-            <p class="text-muted mt-3">No hay clases registradas en tu horario.</p>
-            {% endfor %}
-            <a class="d-block mt-4 link-dark" href="{% url 'horario' %}">ver horario completo &gt;</a>
-        </div>
-    </div>
-    <div class="col-lg-4">
-        <div class="card-dashboard redonda h-100">
-            <h5><i class="bi bi-clock-history text-primary me-2"></i>últimas asistencias</h5>
-            {% for a in ultimas %}
-            <div class="d-flex justify-content-between align-items-center mt-2">
-                <div>{{ a.fecha|date:"j F Y" }}<br><small>{{ a.materia.nombre|default:"—" }}</small></div>
-                {% if a.estado == 'asistencia' %}<i class="bi bi-check-circle-fill text-success fs-3"></i>
-                {% elif a.estado == 'falta' %}<i class="bi bi-x-circle-fill text-danger fs-3"></i>
-                {% else %}<i class="bi bi-clock-fill text-warning fs-3"></i>{% endif %}
-            </div>
-            {% empty %}
-            <p class="text-muted mt-3">Aún no hay asistencias registradas.</p>
-            {% endfor %}
-        </div>
-    </div>
-    <div class="col-lg-4">
-        <div class="card-dashboard redonda h-100">
-            <h5 class="text-center"><i class="bi bi-stars text-primary me-2"></i>acciones rápidas</h5>
-            <div class="row g-2 mt-1">
-                <div class="col-6"><a class="accion-verde h-100" href="{% url 'calendario' %}">ver calendario escolar</a></div>
-                <div class="col-6"><a class="accion-azul h-100" href="{% url 'calificaciones' %}">ver calificaciones</a></div>
-                <div class="col-6"><a class="accion-verde h-100" href="{% url 'horario' %}">consultar horario</a></div>
-                <div class="col-6"><a class="accion-azul h-100" href="{% url 'notificaciones' %}">ver notificaciones</a></div>
-            </div>
-        </div>
-    </div>
-</div>
 {% endblock %}

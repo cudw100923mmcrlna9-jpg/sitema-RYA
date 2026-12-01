@@ -1,15 +1,8 @@
 <ul class="nav flex-column w-100 p-2">
     <li><a class="nav-link {% if url == 'dashboard_alumno' %}active{% endif %}" href="{% url 'dashboard_alumno' %}">inicio</a></li>
-    <li><a class="nav-link {% if url == 'calificaciones' %}active{% endif %}" href="{% url 'calificaciones' %}">calificaciones</a></li>
-    <li><a class="nav-link {% if url == 'horario' %}active{% endif %}" href="{% url 'horario' %}">horario</a></li>
-    <li><a class="nav-link {% if url == 'calendario' %}active{% endif %}" href="{% url 'calendario' %}">calendario escolar</a></li>
     <li>
-        <a class="nav-link {% if url == 'notificaciones' %}active{% endif %}" href="{% url 'notificaciones' %}">
-            notificaciones{% if sin_leer %} <span class="badge text-bg-danger rounded-pill">{{ sin_leer }}</span>{% endif %}
-        </a>
     </li>
-    <li><a class="nav-link {% if url == 'generar_justificante' %}active{% endif %}" href="{% url 'generar_justificante' %}">generar justificante</a></li>
-    <li><a class="nav-link {% if url == 'mis_tramites' %}active{% endif %}" href="{% url 'mis_tramites' %}">mis trámites</a></li>
+    <li><a class="nav-link {% if url == 'mis_tramites' %}active{% endif %}" href="{% url 'mis_tramites' %}">mis reportes</a></li>
     <li><a class="nav-link {% if url == 'perfil_alumno' or url == 'perfil_editar' %}active{% endif %}" href="{% url 'perfil_alumno' %}">configuración</a></li>
 </ul>
 <ul class="nav flex-column w-100 p-2">

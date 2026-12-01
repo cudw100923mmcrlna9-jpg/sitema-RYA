@@ -18,10 +18,6 @@
     </div>
     <div class="col-lg-3"><div class="header-pill fs-5 text-center h-100 d-flex align-items-center justify-content-center">{{ hoy|date:"D, j \d\e M \d\e\l y"|lower }}</div></div>
     <div class="col-lg-5">
-        <div class="card-dashboard rounded-0 h-100">
-            <div class="text-primary fw-semibold">últimas actividades</div>
-            {% for a in actividades %}<div>{{ a }}</div>{% empty %}<div class="text-muted">Sin actividad reciente.</div>{% endfor %}
-        </div>
     </div>
 </div>
 

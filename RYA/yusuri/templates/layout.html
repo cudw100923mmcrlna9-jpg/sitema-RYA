@@ -1,7 +1,5 @@
 {% extends 'base.html' %}
-{% comment %}
-Estructura de las pantallas internas: barra superior, menú lateral (según el rol) y contenido.
-{% endcomment %}
+
 {% block body %}
 {% with url=request.resolver_match.url_name %}
 <header class="barra-superior d-flex align-items-center gap-3 no-imprimir">

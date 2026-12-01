@@ -1,15 +1,1 @@
-{% extends 'layout.html' %}
-{% block title %}Capturar calificaciones · CECyTEM{% endblock %}
-{% block content %}
-<h1 class="titulo-pagina mb-2">capturar calificaciones</h1>
-<p class="text-center fs-5">{{ perfil.usuario.nombre }} · grupo {{ perfil.grupo }} · semestre {{ perfil.semestre }}</p>
-<div class="hoja">
-    <form method="post" novalidate>
-        {% csrf_token %}
-        {% include 'partials/campos.html' %}
-        <p class="small mb-3">Si ya existe una calificación de esa materia, se actualiza. Deja vacíos los parciales que aún no se evalúan.</p>
-        <button class="btn btn-dark rounded-pill px-4">guardar</button>
-        <a class="btn btn-outline-dark rounded-pill px-4" href="{% url 'alumno_detalle' perfil.pk %}">cancelar</a>
-    </form>
-</div>
-{% endblock %}
+
