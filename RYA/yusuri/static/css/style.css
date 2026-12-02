@@ -17,6 +17,7 @@
 
 html { min-height: 100%; }
 
+
 body {
     background: linear-gradient(180deg, var(--c-fondo-ini) 0%, #d3c8ef 55%, var(--c-fondo-fin) 100%) fixed;
     color: var(--c-texto);
@@ -25,12 +26,17 @@ body {
 }
 
 /* ---------- títulos sobre el degradado ---------- */
+
+
 .titulo-pagina {
     font-weight: 800;
     color: var(--c-texto);
     text-align: center;
     text-transform: lowercase;
+    
 }
+
+
 .titulo-login { color: var(--c-acento); font-size: clamp(2.2rem, 6vw, 4.5rem); }
 
 /* ---------- campos y botones ---------- */

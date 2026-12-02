@@ -3,8 +3,6 @@
     <li><a class="nav-link {% if url == 'alumnos' or url == 'alumno_detalle' or url == 'calificar_alumno' %}active{% endif %}" href="{% url 'alumnos' %}">alumnos</a></li>
     <li><a class="nav-link {% if url == 'asistencia' %}active{% endif %}" href="{% url 'asistencia' %}">asistencia</a></li>
     {% if request.user.rol == 'admin' %}
-    <li><a class="nav-link {% if url == 'materias' %}active{% endif %}" href="{% url 'materias' %}">materias</a></li>
-    <li><a class="nav-link {% if url == 'horarios' %}active{% endif %}" href="{% url 'horarios' %}">horarios</a></li>
     <li><a class="nav-link {% if url == 'profesores' %}active{% endif %}" href="{% url 'profesores' %}">profesores</a></li>
     {% endif %}
     <li><a class="nav-link {% if url == 'crear_reporte' %}active{% endif %}" href="{% url 'crear_reporte' %}">generar reporte</a></li>
