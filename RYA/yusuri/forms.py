@@ -17,7 +17,7 @@ CARRERAS = [
 
 
 class BootstrapMixin:
-    """Agrega las clases de Bootstrap a todos los campos del formulario."""
+  
 
     def _aplicar_bootstrap(self, pill=False):
         for campo in self.fields.values():
@@ -41,7 +41,7 @@ class LoginForm(BootstrapMixin, forms.Form):
 
 
 class RegistroBaseForm(BootstrapMixin, forms.Form):
-    """Datos de cuenta comunes a estudiante, docente y padre de familia."""
+
     nombre = forms.CharField(label='nombre completo', max_length=150)
     correo = forms.EmailField(label='correo electrónico')
     password = forms.CharField(label='contraseña', widget=forms.PasswordInput)
@@ -106,8 +106,6 @@ class RegistroPadreForm(RegistroBaseForm):
             raise forms.ValidationError('No existe ningún estudiante registrado con ese número de control.')
         return nc
 
-
-# ---------------------------------------------------------------- trámites
 
 class TramiteBaseForm(BootstrapMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -193,8 +191,6 @@ class JustificanteForm(TramiteBaseForm):
             self.add_error('fecha_fin', 'La fecha final no puede ser anterior a la inicial.')
         return datos
 
-
-# ------------------------------------------------------------------ panel
 
 class MateriaForm(BootstrapMixin, forms.ModelForm):
     class Meta:
