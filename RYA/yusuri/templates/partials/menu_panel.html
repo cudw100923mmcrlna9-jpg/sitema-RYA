@@ -1,14 +1,14 @@
 <ul class="nav flex-column w-100 p-2">
-    <li><a class="nav-link {% if url == 'dashboard_admin' %}active{% endif %}" href="{% url 'dashboard_admin' %}">inicio</a></li>
-    <li><a class="nav-link {% if url == 'alumnos' or url == 'alumno_detalle' or url == 'calificar_alumno' %}active{% endif %}" href="{% url 'alumnos' %}">alumnos</a></li>
-    <li><a class="nav-link {% if url == 'asistencia' %}active{% endif %}" href="{% url 'asistencia' %}">asistencia</a></li>
+    <li><a class="nav-link {% if url == 'dashboard_admin' %}active{% endif %}" href="{% url 'dashboard_admin' %}">Inicio</a></li>
+    <li><a class="nav-link {% if url == 'alumnos' or url == 'alumno_detalle' or url == 'calificar_alumno' %}active{% endif %}" href="{% url 'alumnos' %}">Alumnos</a></li>
+    <li><a class="nav-link {% if url == 'asistencia' %}active{% endif %}" href="{% url 'asistencia' %}">Asistencia</a></li>
     {% if request.user.rol == 'admin' %}
-    <li><a class="nav-link {% if url == 'profesores' %}active{% endif %}" href="{% url 'profesores' %}">profesores</a></li>
+    <li><a class="nav-link {% if url == 'profesores' %}active{% endif %}" href="{% url 'profesores' %}">Profesores</a></li>
     {% endif %}
-    <li><a class="nav-link {% if url == 'crear_reporte' %}active{% endif %}" href="{% url 'crear_reporte' %}">generar reporte</a></li>
-    <li><a class="nav-link {% if url == 'reportes' %}active{% endif %}" href="{% url 'reportes' %}">reportes</a></li>
-    <li><a class="nav-link {% if url == 'panel_configuracion' %}active{% endif %}" href="{% url 'panel_configuracion' %}">configuración</a></li>
+    <li><a class="nav-link {% if url == 'crear_reporte' %}active{% endif %}" href="{% url 'crear_reporte' %}">Generar Reporte</a></li>
+    <li><a class="nav-link {% if url == 'reportes' %}active{% endif %}" href="{% url 'reportes' %}">Reportes</a></li>
+    <li><a class="nav-link {% if url == 'panel_configuracion' %}active{% endif %}" href="{% url 'panel_configuracion' %}">Configuración</a></li>
 </ul>
 <ul class="nav flex-column w-100 p-2">
-    <li><a class="nav-link salir" href="{% url 'logout' %}">cerrar sesión</a></li>
+    <li><a class="nav-link salir" href="{% url 'logout' %}">Cerrar Sesión</a></li>
 </ul>

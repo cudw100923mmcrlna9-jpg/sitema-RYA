@@ -5,7 +5,7 @@
             <div class="fs-5">{{ perfil.usuario.nombre }}</div>
             <div>no c: {{ perfil.numero_control }}</div>
             <div>grupo: {{ perfil.grupo }} | semestre {{ perfil.semestre }}</div>
-            {% if request.user.rol == 'padre' %}<small class="text-white-50">sesión de padre de familia</small>{% endif %}
+            {% if request.user.rol == 'padre' %}<small class="text-white-50">Sesión de Padre de Familia</small>{% endif %}
         </div>
     </div>
     <div class="header-pill fs-5">{{ hoy|date:"D, j \d\e M \d\e\l y"|lower }}</div>

@@ -3,7 +3,7 @@
 {% block content %}
 <h1 class="titulo-pagina mb-4">{{ titulo }}</h1>
 <div class="table-responsive"><table class="table tabla-gris align-middle">
-    <thead><tr><th>fecha</th><th>alumno</th><th>grupo</th><th>tipo</th><th>motivo</th><th>estado</th><th></th></tr></thead>
+    <thead><tr><th>Fecha</th><th>Alumno</th><th>Grupo</th><th>Tipo</th><th>Motivo</th><th>Estado</th><th></th></tr></thead>
     <tbody>
     {% for t in lista %}
         <tr>
@@ -14,8 +14,8 @@
                 <a class="btn btn-sm btn-outline-dark rounded-pill" href="{% url 'tramite_detalle' t.pk %}">ver</a>
                 {% if resolver and t.estado == 'pendiente' %}
                 <form class="d-inline" method="post" action="{% url 'tramite_resolver' t.pk %}">{% csrf_token %}
-                    <button name="accion" value="aprobado" class="btn btn-sm btn-success rounded-pill">aprobar</button>
-                    <button name="accion" value="rechazado" class="btn btn-sm btn-danger rounded-pill">rechazar</button>
+                    <button name="accion" value="aprobado" class="btn btn-sm btn-success rounded-pill">Aprobar</button>
+                    <button name="accion" value="rechazado" class="btn btn-sm btn-danger rounded-pill">Rechazar</button>
                 </form>
                 {% endif %}
             </td>

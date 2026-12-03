@@ -1,13 +1,13 @@
 {% extends 'layout.html' %}
 {% block title %}Editar perfil · CECyTEM{% endblock %}
 {% block content %}
-<h1 class="titulo-pagina mb-4">editar perfil</h1>
+<h1 class="titulo-pagina mb-4">Editar Perfil</h1>
 <div class="hoja">
     <form method="post" novalidate>
         {% csrf_token %}
         {% include 'partials/campos.html' %}
-        <button type="submit" class="btn btn-dark rounded-pill px-4">guardar</button>
-        <a href="{% url 'perfil_alumno' %}" class="btn btn-outline-dark rounded-pill px-4">cancelar</a>
+        <button type="submit" class="btn btn-dark rounded-pill px-4">Guardar</button>
+        <a href="{% url 'perfil_alumno' %}" class="btn btn-outline-dark rounded-pill px-4">Cancelar</a>
     </form>
 </div>
 {% endblock %}

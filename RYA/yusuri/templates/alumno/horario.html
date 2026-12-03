@@ -1,7 +1,7 @@
 {% extends 'layout.html' %}
 {% block title %}Horario · CECyTEM{% endblock %}
 {% block content %}
-<h1 class="titulo-pagina mb-4">horario del grupo {{ perfil.grupo }}</h1>
+<h1 class="titulo-pagina mb-4">Horario del Grupo {{ perfil.grupo }}</h1>
 <div class="row g-3">
     {% for dia, clases in por_dia %}
     <div class="col-md-6 col-xl-4">

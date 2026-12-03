@@ -3,23 +3,23 @@
 {% block content %}
 <h1 class="titulo-pagina mb-4">perfil</h1>
 <div class="row g-3">
-    <div class="col-12"><div class="pill-gris"><strong>alumno(a):</strong> {{ perfil.usuario.nombre }}</div></div>
-    <div class="col-md-4"><div class="pill-gris"><strong>número de control:</strong> {{ perfil.numero_control }}</div></div>
-    <div class="col-md-4"><div class="pill-gris"><strong>curp:</strong> {{ perfil.curp }}</div></div>
-    <div class="col-md-4"><div class="pill-gris"><strong>correo institucional:</strong> {{ perfil.usuario.email }}</div></div>
-    <div class="col-md-4"><div class="pill-gris"><strong>plantel actual:</strong> {{ perfil.plantel }}</div></div>
-    <div class="col-md-8"><div class="pill-gris"><strong>localidad:</strong> {{ perfil.localidad|default:"—" }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>promedio general:</strong> {{ perfil.promedio_general|default_if_none:"—" }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>turno:</strong> {{ perfil.turno }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>grupo:</strong> {{ perfil.grupo }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>semestre actual:</strong> {{ perfil.semestre }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>fecha de nacimiento:</strong> {{ perfil.fecha_nacimiento|date:"d/m/Y"|default:"—" }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>estado de nacimiento:</strong> {{ perfil.estado_nacimiento|default:"—" }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>sexo:</strong> {{ perfil.sexo|default:"—" }}</div></div>
-    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>enfermedades:</strong> {{ perfil.enfermedades|default:"Ninguna" }}</div></div>
-    <div class="col-md-6"><div class="pill-gris"><strong>número de teléfono:</strong> {{ perfil.telefono|default:"—" }}</div></div>
+    <div class="col-12"><div class="pill-gris"><strong>Alumno(a):</strong> {{ perfil.usuario.nombre }}</div></div>
+    <div class="col-md-4"><div class="pill-gris"><strong>Número de Control:</strong> {{ perfil.numero_control }}</div></div>
+    <div class="col-md-4"><div class="pill-gris"><strong>Curp:</strong> {{ perfil.curp }}</div></div>
+    <div class="col-md-4"><div class="pill-gris"><strong>Correo Institucional:</strong> {{ perfil.usuario.email }}</div></div>
+    <div class="col-md-4"><div class="pill-gris"><strong>Plantel Actual:</strong> {{ perfil.plantel }}</div></div>
+    <div class="col-md-8"><div class="pill-gris"><strong>Localidad:</strong> {{ perfil.localidad|default:"—" }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Promedio General:</strong> {{ perfil.promedio_general|default_if_none:"—" }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Turno:</strong> {{ perfil.turno }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Grupo:</strong> {{ perfil.grupo }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Semestre Actual:</strong> {{ perfil.semestre }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Fecha de Nacimiento:</strong> {{ perfil.fecha_nacimiento|date:"d/m/Y"|default:"—" }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Estado de Nacimiento:</strong> {{ perfil.estado_nacimiento|default:"—" }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Sexo:</strong> {{ perfil.sexo|default:"—" }}</div></div>
+    <div class="col-md-6 col-xl-3"><div class="pill-gris"><strong>Enfermedades:</strong> {{ perfil.enfermedades|default:"Ninguna" }}</div></div>
+    <div class="col-md-6"><div class="pill-gris"><strong>Número de Teléfono:</strong> {{ perfil.telefono|default:"—" }}</div></div>
 </div>
 {% if request.user.rol == 'estudiante' %}
-<div class="mt-4"><a class="btn btn-rol" href="{% url 'perfil_editar' %}"><i class="bi bi-pencil"></i> completar / editar mis datos</a></div>
+<div class="mt-4"><a class="btn btn-rol" href="{% url 'perfil_editar' %}"><i class="bi bi-pencil"></i> Completar / Editar mis Datos</a></div>
 {% endif %}
 {% endblock %}

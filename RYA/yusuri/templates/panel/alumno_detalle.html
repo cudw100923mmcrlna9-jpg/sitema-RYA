@@ -3,30 +3,30 @@
 {% block content %}
 <h1 class="titulo-pagina mb-4">{{ perfil.usuario.nombre }}</h1>
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="pill-gris"><strong>no. de control:</strong> {{ perfil.numero_control }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>grupo:</strong> {{ perfil.grupo }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>semestre:</strong> {{ perfil.semestre }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>promedio:</strong> {{ perfil.promedio_general|default_if_none:"—" }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>asistencias:</strong> {{ resumen.asistencias }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>faltas:</strong> {{ resumen.faltas }}</div></div>
-    <div class="col-md-3"><div class="pill-gris"><strong>retardos:</strong> {{ resumen.retardos }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>NO. de Control:</strong> {{ perfil.numero_control }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Grupo:</strong> {{ perfil.grupo }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Semestre:</strong> {{ perfil.semestre }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Promedio:</strong> {{ perfil.promedio_general|default_if_none:"—" }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Asistencias:</strong> {{ resumen.asistencias }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Faltas:</strong> {{ resumen.faltas }}</div></div>
+    <div class="col-md-3"><div class="pill-gris"><strong>Retardos:</strong> {{ resumen.retardos }}</div></div>
     <div class="col-md-3"><div class="pill-gris"><strong>% asistencia:</strong> {{ resumen.porcentaje }}%</div></div>
 </div>
 <div class="row g-3">
     <div class="col-lg-7">
         <div class="card-dashboard">
-            <div class="d-flex justify-content-between"><h5>calificaciones</h5><a class="btn btn-sm btn-dark rounded-pill" href="{% url 'calificar_alumno' perfil.pk %}">capturar</a></div>
-            <table class="table table-sm mb-0"><thead><tr><th>materia</th><th>P1</th><th>P2</th><th>P3</th><th>total</th></tr></thead><tbody>
+            <div class="d-flex justify-content-between"><h5>Calificaciones</h5><a class="btn btn-sm btn-dark rounded-pill" href="{% url 'calificar_alumno' perfil.pk %}">capturar</a></div>
+            <table class="table table-sm mb-0"><thead><tr><th>Materia</th><th>P1</th><th>P2</th><th>P3</th><th>Total</th></tr></thead><tbody>
             {% for c in calificaciones %}<tr><td>{{ c.materia.nombre }}</td><td>{{ c.parcial1|default_if_none:"—" }}</td><td>{{ c.parcial2|default_if_none:"—" }}</td><td>{{ c.parcial3|default_if_none:"—" }}</td><td>{{ c.total|default_if_none:"—" }}</td></tr>
-            {% empty %}<tr><td colspan="5" class="text-muted">Sin calificaciones.</td></tr>{% endfor %}
+            {% empty %}<tr><td colspan="5" class="text-muted">Sin Calificaciones.</td></tr>{% endfor %}
             </tbody></table>
         </div>
     </div>
     <div class="col-lg-5">
         <div class="card-dashboard">
-            <h5>últimos trámites</h5>
+            <h5>últimos Trámites</h5>
             {% for t in tramites %}<div class="d-flex justify-content-between border-top py-1"><span>{{ t.fecha|date:"d/m/Y" }} · {{ t.get_tipo_display }}</span><a href="{% url 'tramite_detalle' t.pk %}">{{ t.get_estado_display }}</a></div>
-            {% empty %}<p class="text-muted mb-0">Sin trámites.</p>{% endfor %}
+            {% empty %}<p class="text-muted mb-0">Sin Trámites.</p>{% endfor %}
         </div>
     </div>
 </div>

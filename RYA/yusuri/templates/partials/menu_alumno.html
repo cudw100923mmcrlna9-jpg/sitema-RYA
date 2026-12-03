@@ -1,10 +1,10 @@
 <ul class="nav flex-column w-100 p-2">
-    <li><a class="nav-link {% if url == 'dashboard_alumno' %}active{% endif %}" href="{% url 'dashboard_alumno' %}">inicio</a></li>
+    <li><a class="nav-link {% if url == 'dashboard_alumno' %}active{% endif %}" href="{% url 'dashboard_alumno' %}">Inicio</a></li>
     <li>
     </li>
-    <li><a class="nav-link {% if url == 'mis_tramites' %}active{% endif %}" href="{% url 'mis_tramites' %}">mis reportes</a></li>
+    <li><a class="nav-link {% if url == 'mis_tramites' %}active{% endif %}" href="{% url 'mis_tramites' %}">Mis reportes</a></li>
     <li><a class="nav-link {% if url == 'perfil_alumno' or url == 'perfil_editar' %}active{% endif %}" href="{% url 'perfil_alumno' %}">configuración</a></li>
 </ul>
 <ul class="nav flex-column w-100 p-2">
-    <li><a class="nav-link salir" href="{% url 'logout' %}">cerrar sesión</a></li>
+    <li><a class="nav-link salir" href="{% url 'logout' %}">Cerrar sesión</a></li>
 </ul>

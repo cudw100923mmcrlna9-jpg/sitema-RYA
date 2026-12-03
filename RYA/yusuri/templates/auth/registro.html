@@ -9,9 +9,9 @@
             <form method="post" novalidate>
                 {% csrf_token %}
                 {% include 'partials/campos.html' with pill=True %}
-                <button type="submit" class="btn btn-rol w-100 mt-2">guardar perfil</button>
+                <button type="submit" class="btn btn-rol w-100 mt-2">Guardar Perfil</button>
             </form>
-            <p class="text-center mt-3"><a href="{% url 'login' %}" class="link-dark">← volver al inicio de sesión</a></p>
+            <p class="text-center mt-3"><a href="{% url 'login' %}" class="link-dark">← Volver al inicio de sesión</a></p>
         </div>
     </div>
 </div>
