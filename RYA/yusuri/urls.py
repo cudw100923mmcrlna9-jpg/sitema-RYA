@@ -3,14 +3,14 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # autenticación
+
     path('', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('registro/estudiante/', views.registro_estudiante, name='registro_estudiante'),
     path('registro/docente/', views.registro_docente, name='registro_docente'),
     path('registro/padre/', views.registro_padre, name='registro_padre'),
 
-    # alumno / padre de familia
+
     path('inicio/', views.dashboard_alumno, name='dashboard_alumno'),
     path('calificaciones/', views.calificaciones, name='calificaciones'),
     path('horario/', views.horario, name='horario'),
@@ -21,8 +21,7 @@ urlpatterns = [
     path('tramites/<int:pk>/', views.tramite_detalle, name='tramite_detalle'),
     path('perfil/', views.perfil_alumno, name='perfil_alumno'),
     path('perfil/editar/', views.perfil_editar, name='perfil_editar'),
-
-    # panel administrador / docente
+    
     path('panel/', views.dashboard_admin, name='dashboard_admin'),
     path('panel/alumnos/', views.alumnos, name='alumnos'),
     path('panel/alumnos/<int:pk>/', views.alumno_detalle, name='alumno_detalle'),
