@@ -22,7 +22,7 @@ from .models import (
 )
 
 
-# ------------------------------------------------------------------ helpers
+
 
 def estudiante_actual(user):
     """Estudiante al que pertenece la sesión: el propio alumno o el hijo del padre de familia."""
@@ -35,7 +35,7 @@ def estudiante_actual(user):
 
 
 def familia_required(view):
-    """Solo alumnos y padres de familia (con perfil creado)."""
+    
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if request.user.es_personal:
@@ -51,7 +51,7 @@ def familia_required(view):
 
 
 def personal_required(view):
-    """Solo administradores y docentes autorizados."""
+  
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if not request.user.es_personal:
@@ -65,7 +65,7 @@ def personal_required(view):
 
 
 def admin_required(view):
-    """Solo administradores."""
+
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if request.user.rol != 'admin':
@@ -104,7 +104,7 @@ def destino_por_rol(user):
     return 'dashboard_admin' if user.es_personal else 'dashboard_alumno'
 
 
-# --------------------------------------------------------------------- auth
+
 
 def login_view(request):
     if request.user.is_authenticated:
@@ -183,10 +183,10 @@ def registro_padre(request):
     })
 
 
-# ------------------------------------------- alumno / padre de familia
+
 
 def _clases_proximas(grupo, limite=4):
-    """Clases que le quedan hoy; si ya no hay, las del siguiente día con clases."""
+   
     ahora = timezone.localtime()
     for adelanto in range(0, 7):
         fecha = ahora.date() + timedelta(days=adelanto)
@@ -285,7 +285,7 @@ def mis_tramites(request):
 
 @login_required
 def tramite_detalle(request, pk):
-    """Vista imprimible de un reporte, retardo o justificante."""
+   
     t = get_object_or_404(DocumentoTramite.objects.select_related('estudiante__usuario'), pk=pk)
     if request.user.es_personal:
         pass
@@ -321,7 +321,6 @@ def perfil_editar(request):
     return render(request, 'alumno/perfil_editar.html', {'form': form, 'perfil': request.estudiante})
 
 
-# ------------------------------------------------ panel (admin / docente)
 
 @personal_required
 def dashboard_admin(request):
@@ -478,7 +477,7 @@ def profesor_autorizar(request, pk):
 
 
 def _crear_tramite_personal(request, form_class, tipo, titulo):
-    """El docente (o administrador) genera un reporte o retardo para un alumno."""
+
     inicial = {}
     if request.GET.get('alumno', '').isdigit():
         inicial['estudiante'] = request.GET['alumno']

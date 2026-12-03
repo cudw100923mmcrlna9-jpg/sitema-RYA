@@ -15,7 +15,7 @@ class Usuario(AbstractUser):
     nombre_completo = models.CharField(max_length=150, blank=True)
 
     def save(self, *args, **kwargs):
-        # Los superusuarios creados con createsuperuser siempre son administradores.
+      
         if self.is_superuser:
             self.rol = 'admin'
         super().save(*args, **kwargs)
@@ -26,7 +26,7 @@ class Usuario(AbstractUser):
 
     @property
     def es_personal(self):
-        """Administrador o docente autorizado (acceso al panel)."""
+  
         if self.rol == 'admin':
             return True
         if self.rol == 'docente':
@@ -62,7 +62,7 @@ class PerfilEstudiante(models.Model):
 
     @property
     def promedio_general(self):
-        """Promedio de los totales de todas las materias calificadas."""
+       
         totales = [c.total for c in self.calificaciones.all() if c.total is not None]
         if not totales:
             return None
@@ -157,7 +157,7 @@ class Calificacion(models.Model):
 
     @property
     def total(self):
-        """Promedio de los parciales capturados (None si no hay ninguno)."""
+      
         valores = [v for v in (self.parcial1, self.parcial2, self.parcial3) if v is not None]
         if not valores:
             return None
